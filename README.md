@@ -1,0 +1,24 @@
+# News Agent: Planning Pack (v0.1)
+
+First-draft planning documents for an AI news agent deployed on Railway.
+
+| File | What it covers |
+|------|----------------|
+| `BUSINESS_REVIEW.md` | Problem, users, value, market, costs, risks, KPIs |
+| `PROJECT_PLAN.md` | Architecture, phases, milestones, tasks, Railway deployment |
+| `UI_UX_DESIGN.md` | User journeys, screens, wireframes, design system |
+| `SECURITY.md` | Threat model, secrets, auth, LLM safety, reporting policy |
+| `schema.sql` | PostgreSQL schema for users, sources, articles, summaries, digests |
+
+## Assumptions used throughout (please confirm or change)
+
+These were not specified, so sensible defaults were chosen. Each is marked **[ASSUMPTION]** where it matters.
+
+1. **Language/stack:** Python 3.12, FastAPI for the web/API, a worker process for the agent.
+2. **LLM:** Anthropic Claude API (model configurable via env var), with a cheaper model for classification and a stronger one for summaries.
+3. **Database:** PostgreSQL provisioned on Railway (with `pgvector` for de-duplication).
+4. **Scheduling:** Railway Cron service running the agent every hour; digests sent daily at the user's chosen time.
+5. **Sources:** RSS/Atom feeds plus a news API (e.g. NewsAPI, GNews); no scraping of paywalled sites.
+6. **Topics:** User-chosen (e.g. AI, tech, business, world news).
+7. **Delivery:** Web dashboard plus email digest; Telegram/Slack as phase-2 options.
+8. **Audience:** Individuals and small teams first (B2C/prosumer), team plans later.
